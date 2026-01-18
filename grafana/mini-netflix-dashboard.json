@@ -1,0 +1,248 @@
+{
+  "dashboard": {
+    "title": "Mini Netflix Recommendation System",
+    "description": "Real-time recommendation analytics with Spark",
+    "tags": ["netflix", "recommendations", "spark"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "type": "text",
+        "title": "Mini Netflix - Système de Recommandation",
+        "gridPos": {"h": 3, "w": 24, "x": 0, "y": 0},
+        "options": {
+          "text": "# 🎬 Mini Netflix Recommendation System\n### Powered by Apache Spark | Collaborative Filtering with ALS | Real-time Streaming\n**Dashboard for movie recommendation analytics and model performance monitoring**"
+        }
+      },
+      {
+        "id": 2,
+        "type": "stat",
+        "title": "Total Ratings Processed",
+        "description": "Complete dataset size",
+        "gridPos": {"h": 5, "w": 6, "x": 0, "y": 3},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "decimals": 0,
+            "custom": {"hideFrom": {"tooltip": false, "viz": false, "legend": false}},
+            "color": {"mode": "thresholds"},
+            "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}
+          }
+        },
+        "options": {"reduceOptions": {"values": false, "fields": "", "calcs": ["mean"]}, "textMode": "auto"},
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 3,
+        "type": "stat",
+        "title": "Unique Users",
+        "description": "Total number of active users",
+        "gridPos": {"h": 5, "w": 6, "x": 6, "y": 3},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "decimals": 0,
+            "color": {"mode": "thresholds"},
+            "thresholds": {"mode": "absolute", "steps": [{"color": "blue", "value": null}]}
+          }
+        },
+        "options": {"reduceOptions": {"values": false, "fields": "", "calcs": ["mean"]}, "textMode": "auto"},
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 4,
+        "type": "stat",
+        "title": "Unique Movies",
+        "description": "Total catalog size",
+        "gridPos": {"h": 5, "w": 6, "x": 12, "y": 3},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "decimals": 0,
+            "color": {"mode": "thresholds"},
+            "thresholds": {"mode": "absolute", "steps": [{"color": "orange", "value": null}]}
+          }
+        },
+        "options": {"reduceOptions": {"values": false, "fields": "", "calcs": ["mean"]}, "textMode": "auto"},
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 5,
+        "type": "stat",
+        "title": "Model RMSE",
+        "description": "Root Mean Squared Error of ALS model",
+        "gridPos": {"h": 5, "w": 6, "x": 18, "y": 3},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "none",
+            "decimals": 4,
+            "color": {"mode": "thresholds"},
+            "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "yellow", "value": 1.0}, {"color": "green", "value": 0.8}]}
+          }
+        },
+        "options": {"reduceOptions": {"values": false, "fields": "", "calcs": ["mean"]}, "textMode": "auto"},
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 6,
+        "type": "histogram",
+        "title": "Rating Distribution",
+        "description": "Distribution of all ratings in the system",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"hideFrom": {"tooltip": false, "viz": false, "legend": false}},
+            "color": {"mode": "palette-classic"}
+          }
+        },
+        "options": {
+          "legend": {"showLegend": true, "placement": "bottom"},
+          "bucketOffset": 0,
+          "bucketSize": 0.5
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 7,
+        "type": "timeseries",
+        "title": "Model RMSE Evolution",
+        "description": "RMSE metric during model training iterations",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"lineWidth": 2, "fillOpacity": 0, "showPoints": "auto"},
+            "color": {"mode": "palette-classic"}
+          }
+        },
+        "options": {
+          "legend": {"showLegend": true, "placement": "bottom"},
+          "tooltip": {"mode": "multi", "sort": "none"}
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 8,
+        "type": "table",
+        "title": "Top 15 Highest Rated Movies",
+        "description": "Movies with highest average rating and sufficient reviews",
+        "gridPos": {"h": 10, "w": 12, "x": 0, "y": 16},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"hideFrom": {"tooltip": false, "viz": false, "legend": false}, "displayMode": "auto", "width": "auto"}
+          }
+        },
+        "options": {
+          "showHeader": true,
+          "sortBy": [{"displayName": "avg_rating", "desc": true}]
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 9,
+        "type": "timeseries",
+        "title": "Real-time Ratings Per Minute",
+        "description": "Streaming ingestion rate of new ratings",
+        "gridPos": {"h": 10, "w": 12, "x": 12, "y": 16},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"lineWidth": 2, "fillOpacity": 20},
+            "color": {"mode": "palette-classic"},
+            "unit": "short"
+          }
+        },
+        "options": {
+          "legend": {"showLegend": true, "placement": "bottom"},
+          "tooltip": {"mode": "multi"}
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 10,
+        "type": "heatmap",
+        "title": "User Similarity Heatmap (Top 50 Users)",
+        "description": "Cosine similarity matrix - warm colors indicate high similarity",
+        "gridPos": {"h": 12, "w": 24, "x": 0, "y": 26},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"hideFrom": {"tooltip": false, "viz": false, "legend": false}},
+            "color": {"mode": "scheme", "scheme": "Viridis"}
+          }
+        },
+        "options": {
+          "calculate": false,
+          "cellGap": 2,
+          "cellRadius": 2,
+          "exemplars": {"color": "rgba(255, 0, 255, 0.7)"},
+          "legend": {"show": true}
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 11,
+        "type": "table",
+        "title": "Sample ALS Recommendations (Top 100 Users)",
+        "description": "Personalized movie recommendations generated by ALS model",
+        "gridPos": {"h": 10, "w": 24, "x": 0, "y": 38},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"displayMode": "auto", "width": "auto"}
+          }
+        },
+        "options": {
+          "showHeader": true,
+          "sortBy": [{"displayName": "userId"}],
+          "pagination": {"pageSize": 10}
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 12,
+        "type": "timeseries",
+        "title": "Active Users Per Minute (Streaming)",
+        "description": "Number of unique users submitting ratings in real-time",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 48},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"lineWidth": 2, "fillOpacity": 15},
+            "color": {"mode": "palette-classic"},
+            "unit": "short"
+          }
+        },
+        "options": {
+          "legend": {"showLegend": true, "placement": "bottom"},
+          "tooltip": {"mode": "multi"}
+        },
+        "targets": [{"refId": "A"}]
+      },
+      {
+        "id": 13,
+        "type": "timeseries",
+        "title": "Average Rating Per Minute (Streaming)",
+        "description": "Real-time trend of average ratings",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 48},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {"lineWidth": 2, "fillOpacity": 15},
+            "color": {"mode": "palette-classic"},
+            "unit": "none",
+            "decimals": 2
+          }
+        },
+        "options": {
+          "legend": {"showLegend": true, "placement": "bottom"},
+          "tooltip": {"mode": "multi"}
+        },
+        "targets": [{"refId": "A"}]
+      }
+    ],
+    "refresh": "30s",
+    "schemaVersion": 38,
+    "style": "dark",
+    "templating": {"list": []},
+    "time": {"from": "now-24h", "to": "now"},
+    "timepicker": {"refresh_intervals": ["10s", "30s", "1m", "5m", "15m", "30m", "1h", "6h", "12h", "24h"]},
+    "uid": "mini-netflix",
+    "version": 1
+  },
+  "overwrite": true
+}
